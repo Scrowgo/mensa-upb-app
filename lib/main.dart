@@ -1,39 +1,22 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
-import 'package:mensa_app/data/repositories/repositories.dart';
-import 'package:mensa_app/data/services/services.dart';
-import 'package:provider/provider.dart';
 import 'hive/hive_registrar.g.dart';
+import 'main_development.dart' as development;
 import 'routing/router.dart';
 import 'ui/core/theme/theme.dart';
 
 void main() async {
+  // Launch development config by default
+  development.main();
+}
+
+Future<void> initializeApp() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Initialize Hive
   await Hive.initFlutter();
   Hive.registerAdapters();
-
-  runApp(
-    MultiProvider(
-      providers: [
-        // === Services ===
-        Provider(create: (context) => HiveService()),
-        Provider(create: (context) => MensaApiService()),
-        // === Repositories ===
-        Provider(
-          create: (context) =>
-              DishRepositoryRemote(
-                    hiveService: context.read<HiveService>(),
-                    mensaApiService: context.read<MensaApiService>(),
-                  )
-                  as DishRepository,
-        ),
-      ],
-      child: const MensaApp(),
-    ),
-  );
 }
 
 class MensaApp extends StatefulWidget {

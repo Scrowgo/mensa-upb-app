@@ -1,9 +1,11 @@
 import 'dart:convert';
 
+import 'package:mensa_app/data/services/services.dart';
+
 import '../../model/mensa_api_meal.dart';
 import '../../model/mensa_api_response.dart';
 
-class MensaApiServiceMock {
+class MensaApiServiceMock implements MensaApiService {
   static const Map<String, String> _sampleDataByVenue = {
     'mensa': sampleDataAcademicaJson,
     'mensa-forum': sampleDataForumJson,
@@ -25,11 +27,12 @@ class MensaApiServiceMock {
   /// old dates from the query.
   /// Meals are then removed from the [MensaApiResponse], unless they are within
   /// the range of [startDate] and [endDate].
-  MensaApiResponse? fetchMeals({
+  @override
+  Future<MensaApiResponse?> fetchMeals({
     required String venue,
     required String startDate,
     required String endDate,
-  }) {
+  }) async {
     final rawJson = _sampleDataByVenue[venue];
     if (rawJson == null) return null;
 
@@ -55,7 +58,9 @@ class MensaApiServiceMock {
     // to the current week and subsequent weeks.
     final sampleMonday = _mondayOfWeek(sampleStart);
     final now = DateTime.now();
-    final currentMonday = _mondayOfWeek(DateTime.utc(now.year, now.month, now.day));
+    final currentMonday = _mondayOfWeek(
+      DateTime.utc(now.year, now.month, now.day),
+    );
     final dayOffset = currentMonday.difference(sampleMonday).inDays;
 
     final rangeStart = _parseUtcDate(queryStartDate);
