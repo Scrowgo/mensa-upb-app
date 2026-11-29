@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:mensa_app/data/services/services.dart';
+import 'package:mensa_app/data/services.dart';
 
 import '../../model/mensa_api_meal.dart';
 import '../../model/mensa_api_response.dart';

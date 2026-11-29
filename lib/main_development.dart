@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mensa_app/data/repositories/repositories.dart';
-import 'package:mensa_app/data/services/services.dart';
+import 'package:mensa_app/data/repositories.dart';
+import 'package:mensa_app/data/services.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 
