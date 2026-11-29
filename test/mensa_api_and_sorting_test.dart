@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mensa_app/domain/models/dish/dish.dart';
-import 'package:mensa_app/domain/models/favorite_dish/favorite_dish.dart';
+import 'package:eatupb/domain/models/dish/dish.dart';
+import 'package:eatupb/domain/models/favorite_dish/favorite_dish.dart';
 
 void main() {
   group('Dish Category Mapping & Priority Tests', () {

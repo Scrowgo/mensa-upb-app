@@ -1,5 +1,5 @@
-import 'package:mensa_app/core/enums.dart';
-import 'package:mensa_app/domain/models.dart';
+import 'package:eatupb/core/enums.dart';
+import 'package:eatupb/domain/models.dart';
 
 abstract class DishRepository {
   /// Fetches the mensa API and updates the internal database.

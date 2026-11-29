@@ -1,6 +1,6 @@
-import 'package:mensa_app/core/enums.dart';
-import 'package:mensa_app/data/services.dart';
-import 'package:mensa_app/domain/models.dart';
+import 'package:eatupb/core/enums.dart';
+import 'package:eatupb/data/services.dart';
+import 'package:eatupb/domain/models.dart';
 
 import '../../model/mensa_api_meal.dart';
 import '../../model/mensa_api_response.dart';

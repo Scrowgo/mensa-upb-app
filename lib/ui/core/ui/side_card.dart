@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mensa_app/domain/models.dart';
-import 'package:mensa_app/ui/core/theme/tokens.dart';
+import 'package:eatupb/domain/models.dart';
+import 'package:eatupb/ui/core/theme/tokens.dart';
 
 class SideCard extends StatelessWidget {
   final Dish dish;

@@ -1,7 +1,7 @@
 import "package:go_router/go_router.dart";
 import "package:material_ui/material_ui.dart";
 
-import "package:mensa_app/routing/routes.dart";
+import "package:eatupb/routing/routes.dart";
 
 GoRouter createRouter() {
   return GoRouter(

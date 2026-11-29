@@ -1,6 +1,6 @@
 import 'package:hive_ce/hive_ce.dart';
-import 'package:mensa_app/core/enums.dart';
-import 'package:mensa_app/domain/models.dart';
+import 'package:eatupb/core/enums.dart';
+import 'package:eatupb/domain/models.dart';
 
 @GenerateAdapters([
   AdapterSpec<Dish>(),

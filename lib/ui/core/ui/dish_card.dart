@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:mensa_app/core/enums.dart';
-import 'package:mensa_app/ui/core/theme/tokens.dart';
+import 'package:eatupb/core/enums.dart';
+import 'package:eatupb/ui/core/theme/tokens.dart';
 import 'package:mix/mix.dart';
 import '../../../domain/models/dish/dish.dart';
 

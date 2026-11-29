@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:mensa_app/core/enums.dart';
+import 'package:eatupb/core/enums.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../data/model/mensa_api_meal.dart';

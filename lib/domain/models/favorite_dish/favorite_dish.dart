@@ -1,4 +1,4 @@
-import 'package:mensa_app/core/enums.dart';
+import 'package:eatupb/core/enums.dart';
 
 import '../dish/dish.dart';
 import '../dish/nutrition_info.dart';

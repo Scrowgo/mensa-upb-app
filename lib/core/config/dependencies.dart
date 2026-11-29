@@ -1,4 +1,4 @@
-import 'package:mensa_app/data/services.dart';
+import 'package:eatupb/data/services.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 

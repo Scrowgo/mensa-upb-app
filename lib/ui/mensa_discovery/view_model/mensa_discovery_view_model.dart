@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mensa_app/data/repositories.dart';
+import 'package:eatupb/data/repositories.dart';
 
 class MensaDiscoveryViewModel extends ChangeNotifier {
   final DishRepository _dishRepository;
