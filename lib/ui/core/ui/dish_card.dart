@@ -119,10 +119,9 @@ class DishCard extends StatelessWidget {
                     SizedBox(width: appSpace.extraLarge),
                     Text(
                       '${dish.studentPrice.toStringAsFixed(2).replaceAll('.', ',')} €',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: .bold,
+                      style: appText.labelLarge!.copyWith(
                         color: appColor.primary,
+                        fontWeight: .bold,
                       ),
                     ),
                   ],
