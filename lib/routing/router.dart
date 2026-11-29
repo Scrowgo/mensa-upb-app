@@ -1,5 +1,8 @@
 import "package:eatupb/data/repositories.dart";
+import "package:eatupb/domain/models.dart";
 import "package:eatupb/ui/core/theme/tokens.dart";
+import "package:eatupb/ui/dish_detail/view_model/dish_detail_view_model.dart";
+import "package:eatupb/ui/dish_detail/widgets/dish_detail_screen.dart";
 import "package:eatupb/ui/mensa_discovery/view_model/mensa_discovery_view_model.dart";
 import "package:eatupb/ui/mensa_discovery/widgets/mensa_discovery_screen.dart";
 import "package:go_router/go_router.dart";
@@ -32,16 +35,6 @@ GoRouter createRouter() {
                     viewModel: context.read<MensaDiscoveryViewModel>(),
                   ),
                 ),
-                routes: [
-                  // GoRoute(
-                  //   // The child's path is concatenated on parent [GoRoute.path]
-                  //   path: Routes.dishDetailRelative,
-                  //   name: Routes.dishDetailRelative,
-                  //   // TODO: Add DI with provider package to resolve errors
-                  //   builder: (context, state) =>
-                  //       DishDetailScreen(dish: dish, mensa: mensa),
-                  // ),
-                ],
               ),
             ],
           ),
@@ -56,6 +49,22 @@ GoRouter createRouter() {
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: Routes.dishDetail,
+        name: Routes.dishDetailRelative,
+        builder: (context, state) {
+          final dish = state.extra as Dish;
+          return ChangeNotifierProvider(
+            create: (context) => DishDetailViewModel(
+              dish: dish,
+              dishRepository: context.read<DishRepository>(),
+            ),
+            builder: (context, _) => DishDetailScreen(
+              viewModel: context.read<DishDetailViewModel>(),
+            ),
+          );
+        },
       ),
     ],
   );
@@ -76,12 +85,6 @@ class MainScaffold extends StatelessWidget {
     final AppColorToken appColor = Theme.of(
       context,
     ).extension<AppColorToken>()!;
-    final AppRadiusToken appRadius = Theme.of(
-      context,
-    ).extension<AppRadiusToken>()!;
-    final AppSpaceToken appSpace = Theme.of(
-      context,
-    ).extension<AppSpaceToken>()!;
     final TextTheme appText = TextTheme.of(context);
 
     return Scaffold(

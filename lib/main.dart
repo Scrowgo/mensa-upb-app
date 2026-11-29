@@ -3,13 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 import 'hive/hive_registrar.g.dart';
 import 'main_development.dart' as development;
-import 'main_staging.dart' as staging;
 import 'routing/router.dart';
 import 'ui/core/theme/theme.dart';
 
 void main() async {
   // Launch development config by default
-  staging.main();
+  development.main();
 }
 
 Future<void> initializeApp() async {
