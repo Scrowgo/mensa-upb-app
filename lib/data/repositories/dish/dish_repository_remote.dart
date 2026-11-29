@@ -48,6 +48,7 @@ class DishRepositoryRemote implements DishRepository {
     if (mensas.isEmpty) mensas = Mensa.values;
 
     List<MensaApiMeal> fetchedMeals = [];
+    final Set<Mensa> successfulMensas = {};
     for (Mensa mensa in mensas) {
       // TODO: parallelize fetching
       MensaApiResponse? response = await _mensaApiService.fetchMeals(
@@ -55,9 +56,14 @@ class DishRepositoryRemote implements DishRepository {
         startDate: startDate,
         endDate: endDate,
       );
-      fetchedMeals.addAll(response?.meals ?? []);
+      if (response != null) {
+        successfulMensas.add(mensa);
+        fetchedMeals.addAll(response.meals);
+      }
     }
-    lastFetchedAt = now;
+    if (successfulMensas.isNotEmpty) {
+      lastFetchedAt = now;
+    }
 
     // Save meals to local database
     List<Dish> fetchedDishes = [];
@@ -99,10 +105,30 @@ class DishRepositoryRemote implements DishRepository {
       }
     }
 
-    // Remove dishes older than 7 days
-    DateTime cutoff = now.subtract(Duration(days: 7));
+    // Remove dishes older than 7 days or cancelled within the fetched range
+    final DateTime cutoff = now.subtract(Duration(days: 7));
+    final DateTime normalizedEnd = DateTime(
+      nextWeekEnd.year,
+      nextWeekEnd.month,
+      nextWeekEnd.day,
+      23,
+      59,
+      59,
+      999,
+    );
+    final Set<String> fetchedUuids = fetchedDishes.map((d) => d.uuid).toSet();
+
     List<String> deleteKeys = dishes
-        .where((dish) => dish.date.isBefore(cutoff))
+        .where((dish) {
+          if (dish.date.isBefore(cutoff)) return true;
+
+          final inFetchedRange =
+              !dish.date.isBefore(currentWeekStart) &&
+              !dish.date.isAfter(normalizedEnd);
+          return inFetchedRange &&
+              successfulMensas.contains(dish.mensa) &&
+              !fetchedUuids.contains(dish.uuid);
+        })
         .map((e) => e.uuid)
         .toList();
     await _hiveService.deleteMultipleFromBox<String, Dish>(
