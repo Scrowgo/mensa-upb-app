@@ -1,3 +1,4 @@
+import "package:eatupb/ui/core/theme/tokens.dart";
 import "package:go_router/go_router.dart";
 import "package:material_ui/material_ui.dart";
 
@@ -54,11 +55,28 @@ class MainScaffold extends StatelessWidget {
 
   const MainScaffold({super.key, required this.navigationShell});
 
+  static const navItems = [
+    {'icon': Icons.restaurant_menu, 'label': 'Speiseplan'},
+    {'icon': Icons.favorite, 'label': 'Favoriten'},
+  ];
+
   @override
   Widget build(BuildContext context) {
+    final AppColorToken appColor = Theme.of(
+      context,
+    ).extension<AppColorToken>()!;
+    final AppRadiusToken appRadius = Theme.of(
+      context,
+    ).extension<AppRadiusToken>()!;
+    final AppSpaceToken appSpace = Theme.of(
+      context,
+    ).extension<AppSpaceToken>()!;
+    final TextTheme appText = TextTheme.of(context);
+
     return Scaffold(
       appBar: AppBar(
-        title: Text("EatUPB"),
+        title: Text("Eat UPB"),
+        centerTitle: true,
         actions: [
           IconButton(
             // TODO: Add onPressed functionality
@@ -68,21 +86,43 @@ class MainScaffold extends StatelessWidget {
         ],
       ),
       body: SafeArea(child: navigationShell),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: navigationShell.currentIndex,
-        onDestinationSelected: (index) {
-          navigationShell.goBranch(
-            index,
-            initialLocation: index == navigationShell.currentIndex,
-          );
-        },
-        destinations: [
-          NavigationDestination(
-            icon: Icon(Icons.restaurant_menu),
-            label: "Speiseplan",
-          ),
-          NavigationDestination(icon: Icon(Icons.favorite), label: "Favoriten"),
-        ],
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          border: Border(top: BorderSide(color: appColor.border, width: 1.5)),
+        ),
+        child: NavigationBar(
+          selectedIndex: navigationShell.currentIndex,
+          onDestinationSelected: (index) {
+            navigationShell.goBranch(
+              index,
+              initialLocation: index == navigationShell.currentIndex,
+            );
+          },
+          labelTextStyle: WidgetStateProperty.resolveWith<TextStyle?>((states) {
+            final baseStyle = appText.labelMedium;
+            if (states.contains(WidgetState.selected)) {
+              return baseStyle?.copyWith(
+                color: appColor.primary,
+                fontWeight: .bold,
+              );
+            }
+            return baseStyle?.copyWith(fontWeight: .bold);
+          }),
+          indicatorColor: Colors.transparent,
+          overlayColor: WidgetStatePropertyAll(Colors.transparent),
+          height: 64,
+          destinations: [
+            NavigationDestination(
+              icon: Icon(Icons.restaurant_menu, size: 26),
+              label: "Speiseplan",
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.favorite_border, size: 26),
+              selectedIcon: Icon(Icons.favorite, size: 26),
+              label: "Favoriten",
+            ),
+          ],
+        ),
       ),
     );
   }
