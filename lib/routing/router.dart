@@ -1,6 +1,10 @@
+import "package:eatupb/data/repositories.dart";
 import "package:eatupb/ui/core/theme/tokens.dart";
+import "package:eatupb/ui/mensa_discovery/view_model/mensa_discovery_view_model.dart";
+import "package:eatupb/ui/mensa_discovery/widgets/mensa_discovery_screen.dart";
 import "package:go_router/go_router.dart";
 import "package:material_ui/material_ui.dart";
+import "package:provider/provider.dart";
 
 import "package:eatupb/routing/routes.dart";
 
@@ -20,7 +24,14 @@ GoRouter createRouter() {
               GoRoute(
                 path: Routes.mensaDiscovery,
                 name: Routes.mensaDiscoveryRelative,
-                builder: (context, state) => Placeholder(),
+                builder: (context, state) => ChangeNotifierProvider(
+                  create: (context) => MensaDiscoveryViewModel(
+                    dishRepository: context.read<DishRepository>(),
+                  ),
+                  builder: (context, _) => MensaDiscoveryScreen(
+                    viewModel: context.read<MensaDiscoveryViewModel>(),
+                  ),
+                ),
                 routes: [
                   // GoRoute(
                   //   // The child's path is concatenated on parent [GoRoute.path]

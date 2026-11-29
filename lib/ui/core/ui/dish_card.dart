@@ -7,12 +7,14 @@ import '../../../domain/models/dish/dish.dart';
 
 class DishCard extends StatelessWidget {
   final Dish dish;
+  final bool? isFavorite;
   final VoidCallback onDetailsTap;
   final VoidCallback onFavoriteTap;
 
   const DishCard({
     super.key,
     required this.dish,
+    this.isFavorite,
     required this.onDetailsTap,
     required this.onFavoriteTap,
   });
@@ -90,7 +92,10 @@ class DishCard extends StatelessWidget {
               Positioned(
                 top: appSpace.medium,
                 right: appSpace.medium,
-                child: FavoriteButton(onTap: onFavoriteTap),
+                child: FavoriteButton(
+                  onTap: onFavoriteTap,
+                  isFavorite: isFavorite ?? dish.isFavorite,
+                ),
               ),
             ],
           ),
@@ -113,7 +118,7 @@ class DishCard extends StatelessWidget {
                         dish.name,
                         maxLines: 2,
                         overflow: .ellipsis,
-                        style: appText.bodyLarge,
+                        style: appText.bodyLarge!.copyWith(fontWeight: .bold),
                       ),
                     ),
                     SizedBox(width: appSpace.extraLarge),
@@ -257,6 +262,7 @@ class DetailsButton extends StatelessWidget {
         .icon(Icons.arrow_forward);
 
     return button.pressable(
+      onPress: onTap,
       child: Row(
         mainAxisSize: .min,
         spacing: appSpace.small,
