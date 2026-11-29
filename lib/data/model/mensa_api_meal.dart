@@ -86,6 +86,52 @@ class MensaApiMeal {
     required this.imageWebpThumb,
   });
 
+  MensaApiMeal copyWith({
+    int? id,
+    String? title,
+    String? date,
+    String? dateGerman,
+    String? category,
+    String? venue,
+    String? venueName,
+    String? priceStudents,
+    String? priceStaff,
+    String? priceGuests,
+    String? allergensRaw,
+    MensaApiAllergensDecoded? allergensDecoded,
+    String? nutrition,
+    String? button,
+    String? imageJpeg,
+    String? imageWebp,
+    String? imageJpegSmall,
+    String? imageWebpSmall,
+    String? imageJpegThumb,
+    String? imageWebpThumb,
+  }) {
+    return MensaApiMeal(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      date: date ?? this.date,
+      dateGerman: dateGerman ?? this.dateGerman,
+      category: category ?? this.category,
+      venue: venue ?? this.venue,
+      venueName: venueName ?? this.venueName,
+      priceStudents: priceStudents ?? this.priceStudents,
+      priceStaff: priceStaff ?? this.priceStaff,
+      priceGuests: priceGuests ?? this.priceGuests,
+      allergensRaw: allergensRaw ?? this.allergensRaw,
+      allergensDecoded: allergensDecoded ?? this.allergensDecoded,
+      nutrition: nutrition ?? this.nutrition,
+      button: button ?? this.button,
+      imageJpeg: imageJpeg ?? this.imageJpeg,
+      imageWebp: imageWebp ?? this.imageWebp,
+      imageJpegSmall: imageJpegSmall ?? this.imageJpegSmall,
+      imageWebpSmall: imageWebpSmall ?? this.imageWebpSmall,
+      imageJpegThumb: imageJpegThumb ?? this.imageJpegThumb,
+      imageWebpThumb: imageWebpThumb ?? this.imageWebpThumb,
+    );
+  }
+
   factory MensaApiMeal.fromJson(Map<String, dynamic> json) {
     final rawDecoded = json['allergens_decoded'];
 
