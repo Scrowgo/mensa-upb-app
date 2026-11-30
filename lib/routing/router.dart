@@ -3,6 +3,8 @@ import "package:eatupb/domain/models.dart";
 import "package:eatupb/ui/core/theme/tokens.dart";
 import "package:eatupb/ui/dish_detail/view_model/dish_detail_view_model.dart";
 import "package:eatupb/ui/dish_detail/widgets/dish_detail_screen.dart";
+import "package:eatupb/ui/favorites/view_model/favorites_view_model.dart";
+import "package:eatupb/ui/favorites/widgets/favorites_screen.dart";
 import "package:eatupb/ui/mensa_discovery/view_model/mensa_discovery_view_model.dart";
 import "package:eatupb/ui/mensa_discovery/widgets/mensa_discovery_screen.dart";
 import "package:go_router/go_router.dart";
@@ -44,7 +46,14 @@ GoRouter createRouter() {
               GoRoute(
                 path: Routes.favorites,
                 name: Routes.favoritesRelative,
-                builder: (context, state) => Placeholder(),
+                builder: (context, state) => ChangeNotifierProvider(
+                  create: (context) => FavoritesViewModel(
+                    dishRepository: context.read<DishRepository>(),
+                  ),
+                  builder: (context, _) => FavoritesScreen(
+                    viewModel: context.read<FavoritesViewModel>(),
+                  ),
+                ),
               ),
             ],
           ),
