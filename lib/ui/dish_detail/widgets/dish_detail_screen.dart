@@ -1,5 +1,4 @@
 import 'package:eatupb/ui/core/theme/tokens.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../view_model/dish_detail_view_model.dart';
@@ -142,7 +141,7 @@ class _DishDetailScreenState extends State<DishDetailScreen> {
               listenable: widget.viewModel,
               builder: (context, _) => DishDetailTopBar(
                 isFavorite: widget.viewModel.isFavorite,
-                onBackTap: () => context.pop(),
+                onBackTap: () => Navigator.of(context).maybePop(),
                 onFavoriteTap: widget.viewModel.toggleFavorite,
               ),
             ),

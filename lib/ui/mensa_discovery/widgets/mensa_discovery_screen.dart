@@ -1,6 +1,4 @@
-import 'package:eatupb/routing/routes.dart';
 import 'package:eatupb/ui/core/theme/tokens.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../view_model/mensa_discovery_view_model.dart';
@@ -103,12 +101,6 @@ class _MensaDiscoveryScreenState extends State<MensaDiscoveryScreen> {
                           isFavorite: viewModel.isFavorite,
                           onRefresh: viewModel.refreshDishes,
                           onRetry: viewModel.loadDishes,
-                          onDishTap: (dish) {
-                            context.pushNamed(
-                              Routes.dishDetailRelative,
-                              extra: dish,
-                            );
-                          },
                           onFavoriteTap: viewModel.toggleFavorite,
                         );
                       },

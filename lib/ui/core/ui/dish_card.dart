@@ -8,6 +8,7 @@ import '../../../domain/models/dish/dish.dart';
 class DishCard extends StatelessWidget {
   final Dish dish;
   final bool? isFavorite;
+  final bool showBorder;
   final VoidCallback onDetailsTap;
   final VoidCallback onFavoriteTap;
 
@@ -15,6 +16,7 @@ class DishCard extends StatelessWidget {
     super.key,
     required this.dish,
     this.isFavorite,
+    this.showBorder = true,
     required this.onDetailsTap,
     required this.onFavoriteTap,
   });
@@ -37,10 +39,12 @@ class DishCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(appRadius.medium),
         color: appColor.background,
       ),
-      foregroundDecoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(appRadius.medium),
-        border: Border.all(color: appColor.border, width: 2),
-      ),
+      foregroundDecoration: showBorder
+          ? BoxDecoration(
+              borderRadius: BorderRadius.circular(appRadius.medium),
+              border: Border.all(color: appColor.border, width: 2),
+            )
+          : null,
       clipBehavior: Clip.antiAlias,
       child: Column(
         mainAxisSize: .min,

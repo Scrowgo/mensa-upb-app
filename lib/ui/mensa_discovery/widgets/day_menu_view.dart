@@ -12,7 +12,6 @@ class DayMenuView extends StatelessWidget {
   final bool Function(Dish dish) isFavorite;
   final Future<void> Function() onRefresh;
   final VoidCallback onRetry;
-  final ValueChanged<Dish> onDishTap;
   final ValueChanged<Dish> onFavoriteTap;
 
   const DayMenuView({
@@ -23,7 +22,6 @@ class DayMenuView extends StatelessWidget {
     required this.isFavorite,
     required this.onRefresh,
     required this.onRetry,
-    required this.onDishTap,
     required this.onFavoriteTap,
   });
 
@@ -117,7 +115,6 @@ class DayMenuView extends StatelessWidget {
                 dishes: mainDishes,
                 isLarge: true,
                 isFavorite: isFavorite,
-                onDishTap: onDishTap,
                 onFavoriteTap: onFavoriteTap,
               ),
               SizedBox(height: appSpace.extraLarge),
@@ -130,7 +127,6 @@ class DayMenuView extends StatelessWidget {
                 dishes: soups,
                 isLarge: true,
                 isFavorite: isFavorite,
-                onDishTap: onDishTap,
                 onFavoriteTap: onFavoriteTap,
               ),
               SizedBox(height: appSpace.extraLarge),
@@ -142,7 +138,6 @@ class DayMenuView extends StatelessWidget {
                 dishes: sides,
                 isLarge: false,
                 isFavorite: isFavorite,
-                onDishTap: onDishTap,
                 onFavoriteTap: onFavoriteTap,
               ),
               SizedBox(height: appSpace.extraLarge),
@@ -154,7 +149,6 @@ class DayMenuView extends StatelessWidget {
                 dishes: desserts,
                 isLarge: false,
                 isFavorite: isFavorite,
-                onDishTap: onDishTap,
                 onFavoriteTap: onFavoriteTap,
               ),
           ],

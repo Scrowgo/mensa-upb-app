@@ -5,8 +5,9 @@ import 'package:eatupb/ui/core/theme/tokens.dart';
 
 class SideCard extends StatelessWidget {
   final Dish dish;
+  final bool showBorder;
 
-  const SideCard({super.key, required this.dish});
+  const SideCard({super.key, required this.dish, this.showBorder = true});
 
   @override
   Widget build(BuildContext context) {
@@ -26,10 +27,12 @@ class SideCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(appRadius.extraSmall),
         color: appColor.background,
       ),
-      foregroundDecoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(appRadius.extraSmall),
-        border: Border.all(color: appColor.border, width: 2),
-      ),
+      foregroundDecoration: showBorder
+          ? BoxDecoration(
+              borderRadius: BorderRadius.circular(appRadius.extraSmall),
+              border: Border.all(color: appColor.border, width: 2),
+            )
+          : null,
       child: Padding(
         padding: EdgeInsets.all(appSpace.medium),
         child: Row(
