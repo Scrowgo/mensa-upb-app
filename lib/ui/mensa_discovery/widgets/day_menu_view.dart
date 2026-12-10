@@ -102,11 +102,9 @@ class DayMenuView extends StatelessWidget {
       backgroundColor: appColor.background,
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: EdgeInsets.fromLTRB(
-          appSpace.large,
-          appSpace.extraLarge,
-          appSpace.large,
-          112,
+        padding: EdgeInsets.symmetric(
+          horizontal: appSpace.large,
+          vertical: appSpace.extraLarge,
         ),
         child: Column(
           crossAxisAlignment: .start,
