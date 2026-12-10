@@ -105,8 +105,9 @@ class DishRepositoryRemote implements DishRepository {
       }
     }
 
-    // Remove dishes older than 7 days or cancelled within the fetched range
-    final DateTime cutoff = now.subtract(Duration(days: 7));
+    // Remove dishes older than 7 days or cancelled on today/future days within the fetched range
+    final DateTime today = DateTime(now.year, now.month, now.day);
+    final DateTime cutoff = today.subtract(Duration(days: 7));
     final DateTime normalizedEnd = DateTime(
       nextWeekEnd.year,
       nextWeekEnd.month,
@@ -122,10 +123,10 @@ class DishRepositoryRemote implements DishRepository {
         .where((dish) {
           if (dish.date.isBefore(cutoff)) return true;
 
-          final inFetchedRange =
-              !dish.date.isBefore(currentWeekStart) &&
+          final inFutureFetchedRange =
+              !dish.date.isBefore(today) &&
               !dish.date.isAfter(normalizedEnd);
-          return inFetchedRange &&
+          return inFutureFetchedRange &&
               successfulMensas.contains(dish.mensa) &&
               !fetchedUuids.contains(dish.uuid);
         })
