@@ -100,6 +100,7 @@ class MainScaffold extends StatelessWidget {
       appBar: AppBar(
         title: Text("Eat UPB"),
         centerTitle: true,
+        toolbarHeight: 40,
         actions: [
           IconButton(
             // TODO: Add onPressed functionality
@@ -133,7 +134,7 @@ class MainScaffold extends StatelessWidget {
           }),
           indicatorColor: Colors.transparent,
           overlayColor: WidgetStatePropertyAll(Colors.transparent),
-          height: 64,
+          height: 56,
           destinations: [
             NavigationDestination(
               icon: Icon(Icons.restaurant_menu, size: 26),
